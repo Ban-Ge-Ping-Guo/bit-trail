@@ -1,0 +1,5 @@
+uint8_t hi = 0x12;
+uint8_t lo = 0x80;
+word = concat(lo, hi);
+flag = word & 0x00FF;
+out = flag >> 7;

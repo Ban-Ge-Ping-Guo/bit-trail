@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit Trail</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header>
+<div><h1>Bit Trail</h1><p>位来源追踪　/　点击任意亮起或熄灭的位，沿表达式反查它的来源。</p></div>
+<div class="tools"><button id="open">导入 .bits</button><input hidden id="file" type="file" accept=".bits,.txt"><button id="source">保存表达式</button><button id="c">生成 C99</button><button id="json" class="primary">导出轨迹 ↓</button></div>
+</header>
+<div role="alert" id="error"></div>
+<div class="columns">
+<aside class="stack">
+<section class="box stack">
+<div class="line"><h2>表达式</h2><span id="draft" class="warn"></span></div>
+<div class="tools"><button id="normal">低字节</button><button id="swap">高字节</button><button id="fork">复制与交换</button></div>
+<textarea id="code" rows="10" spellcheck="false" aria-label="位表达式"></textarea>
+<button id="apply" class="primary">逐行计算</button>
+<p>每行一个赋值。输入是带类型的常量，计算结果自动继承位宽。位号从右侧最低位 0 开始。</p>
+</section>
+<details class="box" open><summary>运算与编辑器适配</summary>
+<p>输入支持 uint8_t / 16 / 32 / 64 位无符号整数。参数用十进制、0x 或 0b。</p>
+<dl><dt>concat(a,b)</dt><dd>a 高位，b 低位</dd><dt>bswap(a)</dt><dd>反转字节顺序</dd><dt>a &amp; 0x0F</dt><dd>常量掩码</dd><dt>a | 4 · a ^ 2</dt><dd>置位、翻转</dd><dt>a &lt;&lt; 1 · a &gt;&gt; 2</dt><dd>逻辑移位</dd></dl>
+<p>项目附带命令行和 VS Code 任务示例。可生成等价的 C99 验算程序。此处不解析完整 C 文件。</p></details>
+</aside>
+<div class="stack">
+<section class="box stack">
+<div class="line"><h2>选中输入位</h2><div class="tools">
+<select id="input" aria-label="输入名"></select><select id="index" aria-label="位号"></select>
+<button id="reverse">低位在左</button></div></div>
+<div class="line status"><b id="selected"></b><span id="message" role="status"></span></div>
+<div class="line"><small id="order"></small><small>◆ 来源保留　× 被消除　· 常量</small></div>
+</section>
+<section id="trace" class="stack" aria-label="逐行轨迹"></section>
+</div></div>
+<footer>亮色表示受该输入位影响，即使当前值为 0。常量强制设置的位不能继续溯源。可点击派生位，切换到它所依赖的输入。</footer>
+</main>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body></html>
