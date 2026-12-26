@@ -1,5 +1,7 @@
 # Bit Trail · 位来源追踪
 
+下载并解压完整仓库后，用浏览器在本地打开[新版工作区](studio/index.html)。翻转 lo 的第 7 位，观察输出变化。也可打开[原版界面](index.html)或在本地查看[架构图](studio/architecture.html)。
+
 [English](README.md)
 
 ![bit-trail in the browser](docs/preview.jpg)

@@ -1,5 +1,7 @@
 # Bit Trail
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Flip bit 7 of lo and watch the output change. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 [中文指南](README.zh-CN.md)
 
 ![bit-trail in the browser](docs/preview.jpg)
